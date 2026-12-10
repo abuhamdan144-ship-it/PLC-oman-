@@ -9,7 +9,6 @@ import { PakistanLabourCommunityLogo } from '../lib/logo';
 import { FlagPair } from '../lib/flags';
 import { compressImage, compressImageToDataUrl } from '../lib/imageCompressor';
 import { MemberCountry } from '../types';
-import { SAMPLE_MEMBER_PENDING } from '../lib/seed';
 import { TermsModal } from '../components/TermsModal';
 import { 
   User, 
@@ -132,22 +131,6 @@ export const RegisterPage: React.FC = () => {
 
     const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
     window.open(url, '_blank', 'noopener,noreferrer');
-  };
-
-  const handleFillDemo = () => {
-    setFullName(SAMPLE_MEMBER_PENDING.fullName);
-    setFatherName('Muhammad Aslam');
-    setMobile(SAMPLE_MEMBER_PENDING.mobile);
-    setMobileCountryCode(SAMPLE_MEMBER_PENDING.country);
-    setCountry(SAMPLE_MEMBER_PENDING.country);
-    setCurrentLocation(SAMPLE_MEMBER_PENDING.currentLocation);
-    setIdNumber(SAMPLE_MEMBER_PENDING.idNumber);
-    setPassword('Pakistan2026!');
-    setConfirmPassword('Pakistan2026!');
-    setEmergencyName(SAMPLE_MEMBER_PENDING.emergencyContact.name);
-    setEmergencyPhone(SAMPLE_MEMBER_PENDING.emergencyContact.phone);
-    setAcceptTerms(true);
-    setFieldErrors({});
   };
 
   const validate = (): boolean => {
@@ -523,14 +506,6 @@ export const RegisterPage: React.FC = () => {
                   <span className="font-bold text-[#0D5A31]">Civic Verification Notice:</span> Your submission will be carefully reviewed by a community administrator. Approved members receive an official digital membership card.
                 </div>
               </div>
-              <button
-                type="button"
-                onClick={handleFillDemo}
-                className="shrink-0 px-2.5 py-1 text-[11px] font-bold text-[#0D5A31] bg-white hover:bg-emerald-100 border border-emerald-300 rounded-lg transition-colors whitespace-nowrap"
-                title="Fill sample applicant details for quick testing"
-              >
-                ⚡ Prefill Sample Details
-              </button>
             </div>
 
             {/* Profile Photo Upload (Optional, compressed for Firestore) */}
